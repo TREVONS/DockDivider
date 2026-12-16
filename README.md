@@ -9,6 +9,8 @@ macOS Dock 栏分隔符工具 —— 一行空白缝，把 Dock 图标分组。
 macOS 原生的 Dock 没有分隔符，应用图标只能一个挨一个排。系统其实支持分隔符（`spacer-tile`），但只能通过「系统设置 → 桌面与程序坞」手动拖一个叫「分隔符」的虚拟项进去，无法指定宽度、也不好管理。
 
 DockDivider 让你一键插入**不同宽度的原生空白缝**，纯配置、无图标、无边框，真正实现「一条缝」的分组效果。
+## 截图
+<img width="968" height="140" alt="image" src="https://github.com/user-attachments/assets/7c8e56a4-0716-4af0-8440-2011edae5357" />
 
 ## 功能
 
