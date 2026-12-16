@@ -1,0 +1,16 @@
+# Build artifacts
+build/
+dist/
+*.dmg
+*.app
+
+# macOS
+.DS_Store
+*.swp
+
+# WorkBuddy local data
+.workbuddy/
+
+# Generated icons can be rebuilt via tools/make_icons.py and make_appicon.py
+# (kept in repo by default; uncomment to ignore)
+# DockDivider/Resources/*.icns
