@@ -12,6 +12,10 @@ DockDivider 让你一键插入**不同宽度的原生空白缝**，纯配置、�
 ## 截图
 <img width="968" height="140" alt="image" src="https://github.com/user-attachments/assets/7c8e56a4-0716-4af0-8440-2011edae5357" />
 
+## 界面
+<img width="720" height="880" alt="image" src="https://github.com/user-attachments/assets/5ec54d03-ba34-4374-bbfa-d57250b9ff17" />
+
+
 ## 功能
 
 - **6 档缝宽**，从左到右依次递增，按默认「1 段」估算：
