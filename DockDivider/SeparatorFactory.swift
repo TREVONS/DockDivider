@@ -25,41 +25,42 @@ enum SeparatorStyle: String, CaseIterable, Identifiable {
 
     var iconName: String { rawValue }
 
-    /// Approximate gap width expressed as a fraction of one Dock icon, for the
-    /// default "1 段" size. A standard spacer is ~1 icon wide; a small spacer
-    /// is ~1/4 of that. The "大小" setting multiplies this by 1/2/3.
+    /// Approximate gap width in Dock icon slots for the default "1 段" size.
+    /// `spacer-tile` is one slot; `small-spacer-tile` is half a slot. The
+    /// "大小" setting multiplies this by 1 / 2 / 3.
+    var widthInIcons: Double {
+        switch self {
+        case .thin:        return 0.5
+        case .dotted:      return 1
+        case .dashed:      return 1.5
+        case .transparent: return 2
+        case .solid:       return 2.5
+        case .bold:        return 3
+        }
+    }
+
     var widthHint: String {
         switch self {
-        case .thin:        return "≈ 1/4 图标宽"
-        case .dotted:      return "≈ 1/2 图标宽"
-        case .dashed:      return "≈ 3/4 图标宽"
-        case .transparent: return "≈ 1 图标宽"
-        case .solid:       return "≈ 2 图标宽"
+        case .thin:        return "≈ 1/2 图标宽"
+        case .dotted:      return "≈ 1 图标宽"
+        case .dashed:      return "≈ 1.5 图标宽"
+        case .transparent: return "≈ 2 图标宽"
+        case .solid:       return "≈ 2.5 图标宽"
         case .bold:        return "≈ 3 图标宽"
         }
     }
 
-    /// Every style now lands in the Dock as a *native spacer* — a true, empty
-    /// gap with no icon and no border. macOS cannot draw dashed/dotted lines in
-    /// the Dock, so the six styles are expressed as six widths of real gap:
-    /// `small-spacer-tile` is roughly 1/4 of a standard `spacer-tile`.
-    var spacerTileType: String {
+    /// Every style becomes a *native spacer* — a true, empty, borderless gap.
+    /// macOS only knows two fixed widths, so intermediate widths are built by
+    /// concatenating half-slot and full-slot tiles in one plist write.
+    var spacerTiles: [String] {
         switch self {
-        case .thin, .dotted, .dashed:  return "small-spacer-tile"
-        case .transparent, .solid, .bold: return "spacer-tile"
-        }
-    }
-
-    /// Number of spacer tiles laid down per unit. Combined with the "大小"
-    /// setting this gives a clean width gradient from a hairline to a wide gap.
-    var spacerBaseCount: Int {
-        switch self {
-        case .thin:        return 1   // ~1/4 icon (one small spacer)
-        case .dotted:      return 2   // ~1/2 icon (two small spacers)
-        case .dashed:      return 3   // ~3/4 icon (three small spacers)
-        case .transparent: return 1   // ~1 icon (one standard spacer)
-        case .solid:       return 2   // wide
-        case .bold:        return 3   // widest
+        case .thin:        return ["small-spacer-tile"]                         // 0.5
+        case .dotted:      return ["spacer-tile"]                               // 1
+        case .dashed:      return ["spacer-tile", "small-spacer-tile"]          // 1.5
+        case .transparent: return ["spacer-tile", "spacer-tile"]                // 2
+        case .solid:       return ["spacer-tile", "spacer-tile", "small-spacer-tile"] // 2.5
+        case .bold:        return ["spacer-tile", "spacer-tile", "spacer-tile"] // 3
         }
     }
 }

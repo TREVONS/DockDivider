@@ -85,9 +85,7 @@ final class StyleCell: NSView {
     /// Clicking a cell inserts the matching native spacer into the Dock.
     private func addToDock() {
         Self.debugLog("click style=\(style.rawValue)")
-        DockSpacer.addToDock(style: style,
-                             count: Settings.segmentCount,
-                             disableIndicator: true)
+        DockSpacer.addToDock(style: style, count: Settings.segmentCount)
         Self.debugLog("added separator style=\(style.rawValue) count=\(Settings.segmentCount)")
     }
 

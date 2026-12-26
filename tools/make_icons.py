@@ -11,14 +11,15 @@ CANVAS = 1024
 # Each icon is a *preview of the gap width*, drawn as two pale "app blocks"
 # with a transparent vertical gap between them. Wider gap = wider style.
 # Colors are semi-transparent gray so they read on light and dark backgrounds.
-# style -> gap width as a fraction of the canvas.
+# style -> preview gap width as a fraction of the canvas. Values grow linearly
+# with the real widths: 0.5 / 1 / 1.5 / 2 / 2.5 / 3 icon slots.
 STYLES = {
-    "thin":        0.05,   # 极细缝
-    "dotted":      0.10,   # 细缝
-    "dashed":      0.17,   # 中缝
-    "transparent": 0.26,   # 标准缝
-    "solid":       0.38,   # 宽缝
-    "bold":        0.52,   # 超宽缝
+    "thin":        0.08,   # 极细缝   ≈ 1/2 图标
+    "dotted":      0.15,   # 细缝     ≈ 1 图标
+    "dashed":      0.22,   # 中缝     ≈ 1.5 图标
+    "transparent": 0.29,   # 标准缝   ≈ 2 图标
+    "solid":       0.36,   # 宽缝     ≈ 2.5 图标
+    "bold":        0.43,   # 超宽缝   ≈ 3 图标
 }
 
 BLOCK_RGB = (150, 150, 150)

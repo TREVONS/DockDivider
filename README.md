@@ -22,11 +22,11 @@ DockDivider 让你一键插入**不同宽度的原生空白缝**，纯配置、�
 
   | 样式 | 宽度 | 底层实现 |
   |---|---|---|
-  | 极细缝 | ≈ 1/4 图标宽 | 1 × `small-spacer-tile` |
-  | 细缝 | ≈ 1/2 图标宽 | 2 × `small-spacer-tile` |
-  | 中缝 | ≈ 3/4 图标宽 | 3 × `small-spacer-tile` |
-  | 标准缝 | ≈ 1 图标宽 | 1 × `spacer-tile` |
-  | 宽缝 | ≈ 2 图标宽 | 2 × `spacer-tile` |
+  | 极细缝 | ≈ 1/2 图标宽 | 1 × `small-spacer-tile` |
+  | 细缝 | ≈ 1 图标宽 | 1 × `spacer-tile` |
+  | 中缝 | ≈ 1.5 图标宽 | `spacer-tile` + `small-spacer-tile` |
+  | 标准缝 | ≈ 2 图标宽 | 2 × `spacer-tile` |
+  | 宽缝 | ≈ 2.5 图标宽 | 2 × `spacer-tile` + `small-spacer-tile` |
   | 超宽缝 | ≈ 3 图标宽 | 3 × `spacer-tile` |
 
 - **大小档位**：1 / 2 / 3 段，让所选样式成倍变宽。
@@ -46,9 +46,9 @@ DockDivider 让你一键插入**不同宽度的原生空白缝**，纯配置、�
 
 macOS 的 Dock 无法渲染自定义的线条或图片分隔符——任何拖进去的 `.app` 都会显示成带边框的方块图标。因此本项目**完全放弃 app 图标方案**，直接把原生 spacer 写入 Dock 的 `persistent-apps` 列表：
 
-- `spacer-tile`：标准宽空白缝（约一个图标宽）。
-- `small-spacer-tile`：窄空白缝（约标准的 1/4 宽）。
-- 多个 tile 连续排列即可叠加出更宽的缝。
+- `spacer-tile`：标准宽空白缝（1 个图标位）。
+- `small-spacer-tile`：窄空白缝（标准的一半，约 1/2 图标位）。
+- 半宽与全宽 tile 按顺序连续排列，即可组合出 1.5、2.5 等中间宽度；所有 tile 在一次写入中插入，Dock 只重启一次。
 
 核心模块：
 
