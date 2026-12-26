@@ -6,15 +6,17 @@ macOS Dock 栏分隔符工具 —— 一行空白缝，把 Dock 图标分组。
 
 ## 为什么需要它
 
-macOS 原生的 Dock 没有分隔符，应用图标只能一个挨一个排。系统其实支持分隔符（`spacer-tile`），但只能通过「系统设置 → 桌面与程序坞」手动拖一个叫「分隔符」的虚拟项进去，无法指定宽度、也不好管理。
+macOS 的 Dock 没有内置的分隔符功能，应用图标只能一个挨一个排。它的偏好设置里其实支持 `spacer-tile` 这类空白项，但原生只提供两种宽度，且只能通过命令行写入，无法在界面里管理。
 
 DockDivider 让你一键插入**不同宽度的原生空白缝**，纯配置、无图标、无边框，真正实现「一条缝」的分组效果。
+
 ## 截图
+
 <img width="968" height="140" alt="image" src="https://github.com/user-attachments/assets/7c8e56a4-0716-4af0-8440-2011edae5357" />
 
 ## 界面
-<img width="720" height="880" alt="image" src="https://github.com/user-attachments/assets/5ec54d03-ba34-4374-bbfa-d57250b9ff17" />
 
+<img width="720" height="880" alt="image" src="https://github.com/user-attachments/assets/5ec54d03-ba34-4374-bbfa-d57250b9ff17" />
 
 ## 功能
 
@@ -49,6 +51,13 @@ macOS 的 Dock 无法渲染自定义的线条或图片分隔符——任何拖�
 - `spacer-tile`：标准宽空白缝（1 个图标位）。
 - `small-spacer-tile`：窄空白缝（标准的一半，约 1/2 图标位）。
 - 半宽与全宽 tile 按顺序连续排列，即可组合出 1.5、2.5 等中间宽度；所有 tile 在一次写入中插入，Dock 只重启一次。
+
+### 关于宽度
+
+- `small-spacer-tile` 已经是原生最细的空白缝（约 1/2 图标位），无法再细到 1/4。
+- `flex-spacer-tile` 是弹性撑满剩余空间的变体，不是更细的分隔符。
+- `tile-width`、`spacer-tile-size` 等键在 macOS 27.3 的 Dock 中不存在，写入会被忽略。
+- DockDivider 不修改全局 `tilesize`，因此不会改变其他 App 图标的大小。
 
 核心模块：
 
